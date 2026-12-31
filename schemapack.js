@@ -12,7 +12,7 @@ function addTypeAlias(newTypeName, underlyingType) {
   var everyType = Object.keys(readTypeDictStr);
 
   if (everyType.indexOf(underlyingType) < 0) { throw new TypeError("Underlying type does not exist. Typo?"); }
-  else { aliasTypes[newTypeName] = underlyingType; }
+  else { aliasTypes[newTypeName.trim().toLowerCase()] = underlyingType; }
 }
 
 function getDataType(val) {

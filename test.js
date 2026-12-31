@@ -15,3 +15,11 @@ fixtures.forEach(file => {
     });
   })
 });
+
+test('non-lowercase type alias', t => {
+  sp.addTypeAlias('edgeId', 'uint32');
+  const built = sp.build('edgeId');
+  t.deepEqual(built.decode(built.encode(123456)), 123456);
+  const builtUpper = sp.build('EDGEID');
+  t.deepEqual(builtUpper.decode(builtUpper.encode(42)), 42);
+});
